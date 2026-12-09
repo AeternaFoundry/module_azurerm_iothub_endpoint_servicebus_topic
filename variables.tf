@@ -8,12 +8,17 @@ Required:
 Optional:
     - authentication_type
     - connection_string
-    - connection_string_key_vault_id (alternative to connection_string - read from Key Vault instead)
-    - connection_string_key_vault_secret_name (alternative to connection_string - read from Key Vault instead)
+    - connection_string_key_vault_id (with connection_string_key_vault_secret_name, reads connection_string from Key Vault instead)
+    - connection_string_key_vault_secret_name (with connection_string_key_vault_id, reads connection_string from Key Vault instead)
     - endpoint_uri
     - entity_path
     - identity_id
     - subscription_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -28,6 +33,12 @@ EOT
     entity_path                             = optional(string)
     identity_id                             = optional(string)
     subscription_id                         = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

@@ -15,5 +15,15 @@ resource "azurerm_iothub_endpoint_servicebus_topic" "iothub_endpoint_servicebus_
   entity_path         = each.value.entity_path
   identity_id         = each.value.identity_id
   subscription_id     = each.value.subscription_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
